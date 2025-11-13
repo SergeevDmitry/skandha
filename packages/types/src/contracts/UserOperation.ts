@@ -10,6 +10,7 @@ export interface UserOperation {
   nonce: BigNumberish;
   factory?: string;
   factoryData?: BytesLike;
+  initCode?: BytesLike
   callData: BytesLike;
   callGasLimit: BigNumberish;
   verificationGasLimit: BigNumberish;
@@ -20,6 +21,7 @@ export interface UserOperation {
   paymasterVerificationGasLimit?: BigNumberish;
   paymasterPostOpGasLimit?: BigNumberish;
   paymasterData?: BytesLike;
+  paymasterAndData?: BytesLike
   signature: BytesLike;
   eip7702Auth?: Eip7702Auth;
 }

@@ -170,7 +170,9 @@ export function unpackPaymasterAndData(paymasterAndData: BytesLike): {
 
 export function packUserOp(op: UserOperation): PackedUserOperation {
   let paymasterAndData: BytesLike;
-  if (op.paymaster == null) {
+  if (op.paymasterAndData) {
+    paymasterAndData = op.paymasterAndData;
+  } else if (op.paymaster == null) {
     paymasterAndData = "0x";
   } else {
     if (
@@ -191,7 +193,11 @@ export function packUserOp(op: UserOperation): PackedUserOperation {
     sender: op.sender,
     nonce: BigNumber.from(op.nonce).toHexString(),
     initCode:
-      op.factory == null ? "0x" : hexConcat([factory, op.factoryData ?? "0x"]),
+      op.initCode != null
+        ? op.initCode
+        : op.factory == null
+        ? "0x"
+        : hexConcat([factory, op.factoryData ?? "0x"]),
     callData: op.callData,
     accountGasLimits: packUint(op.verificationGasLimit, op.callGasLimit),
     preVerificationGas: BigNumber.from(op.preVerificationGas).toHexString(),
